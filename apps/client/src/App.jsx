@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
+import "./App.css";
 
 const socket = io("http://localhost:3000");
 
@@ -32,29 +33,23 @@ function App() {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="container">
       <h1>Realtime Checkbox Grid</h1>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(10, 1fr)",
-          gap: "10px",
-          maxWidth: "500px",
-        }}
-      >
+      <div className="grid">
         {Array.from({ length: 100 }).map((_, index) => {
           const id = index + 1;
 
           return (
-            <input
-              key={id}
-              type="checkbox"
-              checked={checkboxes[id] || false}
-              onChange={(e) =>
-                handleChange(id, e.target.checked)
-              }
-            />
+            <label className="checkbox-container" key={id}>
+              <input
+                type="checkbox"
+                className="checkbox"
+                checked={checkboxes[id] || false}
+                onChange={(e) => handleChange(id, e.target.checked)}
+              />
+              <span className="checkmark"></span>
+            </label>
           );
         })}
       </div>

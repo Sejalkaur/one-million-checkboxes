@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes orb-float {
+  0% {
+    transform: translate(-10%, -10%) scale(1);
+  }
+  50% {
+    transform: translate(10%, 5%) scale(1.05);
+  }
+  100% {
+    transform: translate(-10%, -10%) scale(1);
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: linear-gradient(135deg, #101114, #1c1f26 45%, #12151d);
+  background-size: 200% 200%;
+  animation: gradient-animation 18s ease infinite;
+  color: #ffffff;
+  font-family: "Space Grotesk", "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20% -10% auto auto;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(0, 136, 255, 0.45),
+    rgba(0, 136, 255, 0) 60%
+  );
+  filter: blur(26px);
+  mix-blend-mode: screen;
+  z-index: -1;
+  animation: orb-float 16s ease-in-out infinite;
+}
+
+body::after {
+  inset: auto auto -25% -10%;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(
+    circle at 60% 60%,
+    rgba(255, 140, 65, 0.4),
+    rgba(255, 140, 65, 0) 62%
+  );
+  animation-duration: 20s;
+  animation-direction: alternate;
+}
+
+.container {
+  background-color: rgba(44, 44, 44, 0.8);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #e0e0e0;
+  text-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.checkbox-container {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.checkbox {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 40px;
+  width: 40px;
+  background-color: #444;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.checkbox:checked ~ .checkmark {
+  background-color: #2f7bff;
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(47, 123, 255, 0.75);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 14px;
+  top: 8px;
+  width: 8px;
+  height: 15px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox:checked ~ .checkmark:after {
+  display: block;
+}
