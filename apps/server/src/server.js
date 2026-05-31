@@ -13,29 +13,41 @@ const io = new Server(server, {
 });
 
 io.on("connection", async (socket) => {
-  const currentState =
-    await redisClient.get("checkbox:1");
+  const allCheckboxes = {};
 
-  socket.emit(
-    "checkbox_updated",
-    JSON.parse(currentState || "false")
-  );
+  for (let i = 1; i <= 100; i++) {
+    const value = await redisClient.getBit(
+      "checkboxes",
+      i
+    );
+
+    allCheckboxes[i] = Boolean(value);
+  }
+
+  socket.emit("initial_state", allCheckboxes);
+
   console.log("Client connected:", socket.id);
 
-   socket.on("toggle_checkbox", async (value) => {
+  socket.on("toggle_checkbox", async ({ id, checked }) => {
 
-  await redisClient.set(
-    "checkbox:1",
-    JSON.stringify(value)
-  );
+    await redisClient.setBit(
+      "checkboxes",
+      id,
+      checked ? 1 : 0
+    );
 
-  io.emit("checkbox_updated", value);
-});
+    io.emit("checkbox_updated", {
+      id,
+      checked,
+    });
+  });
 
   socket.on("disconnect", () => {
     console.log("Client disconnected:", socket.id);
   });
 });
+
+  
 
 async function startServer() {
   await redisClient.connect();
