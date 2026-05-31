@@ -1,22 +1,34 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 
-function App() {
-  useEffect(() => {
-    const socket = io("http://localhost:3000");
+const socket = io("http://localhost:3000");
 
-    socket.on("connect", () => {
-      console.log("Socket connected");
+function App() {
+  const [checked, setChecked] = useState(false);
+
+  useEffect(() => {
+    socket.on("checkbox_updated", (value) => {
+      setChecked(value);
     });
 
     return () => {
-      socket.disconnect();
+      socket.off("checkbox_updated");
     };
   }, []);
 
+  const handleChange = () => {
+    socket.emit("toggle_checkbox", !checked);
+  };
+
   return (
     <div>
-      <h1>One Million Checkboxes</h1>
+      <h1>Realtime Checkbox Test</h1>
+
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={handleChange}
+      />
     </div>
   );
 }
